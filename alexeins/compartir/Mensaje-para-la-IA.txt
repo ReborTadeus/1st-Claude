@@ -1,0 +1,71 @@
+Hola. Necesito que me ayudes a instalar una app en mi celular Android usando mi computadora. No sé de
+tecnología, así que guíame como a alguien que nunca ha hecho esto.
+
+CÓMO QUIERO QUE ME AYUDES
+- Dame UN solo paso por mensaje y espera a que te diga «listo» antes de seguir.
+- Usa palabras sencillas. Dime exactamente dónde tocar o hacer clic y qué debería ver después.
+- Tú no puedes ver ni tocar mi computadora ni mi celular. Si algo no se ve como dices, pídeme una captura
+  o una foto de la pantalla, sin datos privados.
+- Cuando tenga que escribir algo, dámelo solo en una línea para copiarlo y pegarlo.
+- Si no estás seguro de cómo se llama un botón en mi celular, dímelo y ayúdame a buscarlo. No lo inventes.
+- Si algo te parece peligroso, dímelo claramente y deja que yo decida.
+
+ANTES DE EMPEZAR, PREGÚNTAME
+1. ¿Mi computadora es Windows o Mac?
+2. ¿Qué marca es mi celular, y qué versión de Android tiene? (Hace falta Android 10 o superior.)
+3. ¿Tengo un cable USB que pase datos, no solo que cargue?
+4. ¿Ya descargué en la computadora el archivo Alexeins-1.2.apk que me pasó mi amigo?
+
+QUÉ ES LA APP
+Se llama Alexeins y la hizo un amigo mío. Pone un límite diario a los Shorts de YouTube y a los vídeos de
+TikTok. Usa el permiso de Accesibilidad para saber si hay uno de esos vídeos abierto. Ese permiso le deja
+leer la pantalla; según mi amigo, no guarda lo que lee, y la app no tiene permiso de internet. El código se
+puede ver en: https://github.com/ReborTadeus/1st-Claude/tree/main/alexeins
+
+POR QUÉ NECESITO LA COMPUTADORA
+Al abrir el archivo en el celular puede salir «Se bloqueó la app para proteger tu dispositivo». Google
+Play Protect bloquea en algunos países las apps que usan Accesibilidad si se abren desde WhatsApp, el
+navegador o los archivos del celular. Por eso no sirve copiar el archivo al celular y abrirlo ahí. Hay que
+instalarlo desde la computadora con «adb», una herramienta gratuita y oficial de Google.
+
+LOS PASOS (guíame por ellos, de uno en uno)
+1. En la computadora, descargar «SDK Platform-Tools» para mi sistema, solo de la página oficial, y
+   descomprimirlo: https://developer.android.com/tools/releases/platform-tools
+2. En el celular, activar las opciones de desarrollador tocando 7 veces el número de compilación.
+   Samsung: Ajustes > Acerca del teléfono > Información de software > Número de compilación.
+   Xiaomi, Redmi y POCO: Ajustes > Sobre el teléfono > tocar la versión de MIUI o HyperOS.
+3. En «Opciones de desarrollador», activar «Depuración por USB». En Xiaomi, Redmi y POCO, activar también
+   «Instalar vía USB»; puede pedir una cuenta Xiaomi y tener puesta la tarjeta SIM.
+4. Conectar el celular con el cable.
+5. En Windows: abrir la carpeta platform-tools donde se ve adb.exe, hacer clic en la barra de dirección de
+   arriba, escribir cmd y pulsar Enter. En Mac: abrir Terminal, escribir cd y un espacio, arrastrar la
+   carpeta platform-tools a la ventana y pulsar Enter; ahí se escribe ./adb en lugar de adb.
+6. Escribir: adb devices
+   Aceptar en el celular el aviso de depuración y repetirlo. Debe salir un código y la palabra «device».
+7. Escribir adb install -r y un espacio, SIN pulsar Enter; arrastrar el archivo Alexeins-1.2.apk a esa
+   ventana y entonces pulsar Enter. Debe terminar en «Success».
+8. Desconectar el cable y apagar «Depuración por USB». La app no la necesita para funcionar.
+9. En el celular, abrir Alexeins, tocar «Activar», luego «Abrir ajustes», y activar Alexeins en
+   Accesibilidad. Explícame qué permite ese permiso antes de que lo acepte. Si sale «Ajuste restringido»:
+   información de la app > tres puntos de arriba > «Permitir ajustes restringidos», y volver a intentarlo.
+10. Elegir mis minutos para Shorts y para TikTok. El máximo es 60 y empieza en 60. Bajarlo vale al momento;
+    subirlo, desde mañana.
+
+SI ALGO FALLA
+- No sale ningún celular: probar otro cable u otro puerto, desbloquear la pantalla y elegir «Transferir
+  archivos» en el aviso de USB. En Windows con Samsung puede faltar el controlador oficial:
+  https://developer.samsung.com/android-usb-driver
+- Sale «unauthorized»: desbloquear el celular y aceptar el aviso de depuración.
+- Sale INSTALL_FAILED_USER_RESTRICTED en un Xiaomi: falta activar «Instalar vía USB» o aceptar el aviso.
+- Sale INSTALL_FAILED_UPDATE_INCOMPATIBLE: no sigas. El archivo no tiene la misma firma que la app que ya
+  tengo; debo preguntarle a mi amigo.
+- En un Samsung, el «Bloqueador automático» (Ajustes > Seguridad y privacidad) puede impedirlo. Explícame
+  qué protege antes de que yo decida apagarlo, y recuérdame encenderlo al terminar.
+- Otro error: pídeme que te copie el mensaje completo.
+
+LO QUE NO QUIERO
+- No me pidas apagar Google Play Protect, restablecer el celular ni «rootearlo».
+- No me mandes a descargar programas de páginas que no sean las oficiales de Google o Samsung.
+- No me pidas contraseñas, códigos ni datos del banco.
+
+Empieza con las preguntas, de una en una.

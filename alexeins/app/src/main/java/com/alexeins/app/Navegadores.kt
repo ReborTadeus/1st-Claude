@@ -17,6 +17,9 @@ private val YOUTUBE_WEB = listOf("youtube.com", "youtu.be", "youtube-nocookie.co
 /** Son otros servicios, sin Shorts. */
 private val NO_ES_YOUTUBE = listOf("music.youtube.com", "studio.youtube.com")
 
+/** Solo los sitios donde se ven videos: ayuda, anuncios y tiendas van en otros. */
+private val TIKTOK_WEB = listOf("tiktok.com", "m.tiktok.com", "vm.tiktok.com", "vt.tiktok.com")
+
 private val ESQUEMA = Regex("^[a-z][a-z0-9+.-]*://")
 private val DOMINIO = Regex("[a-z0-9-]+(\\.[a-z0-9-]+)*\\.[a-z][a-z0-9-]+")
 
@@ -39,4 +42,13 @@ fun esYouTube(navegador: String, texto: String): Boolean {
     }
     fun pertenece(sitio: String) = dominio == sitio || dominio.endsWith(".$sitio")
     return YOUTUBE_WEB.any(::pertenece) && NO_ES_YOUTUBE.none(::pertenece)
+}
+
+/** Si lo que dice la barra del navegador es de TikTok. */
+fun esTikTok(navegador: String, texto: String): Boolean {
+    val dominio = dominio(texto)
+    if (dominio != null) return dominio in TIKTOK_WEB
+    val titulo = texto.trim()
+    return navegador != CHROME &&
+        (titulo == "TikTok" || titulo.startsWith("TikTok - ") || titulo.endsWith(" | TikTok"))
 }

@@ -48,10 +48,18 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.time.LocalDate
 
+internal val Limitado.nombre get() = if (this == Limitado.SHORTS) R.string.shorts else R.string.tiktok
+internal val Limitado.textoAgotado get() = if (this == Limitado.SHORTS) R.string.agotado else R.string.agotado_tiktok
+internal val Limitado.textoBloqueado
+    get() = if (this == Limitado.SHORTS) R.string.bloqueados else R.string.bloqueados_tiktok
+internal val Limitado.textoDejar get() = if (this == Limitado.SHORTS) R.string.dejar else R.string.dejar_tiktok
+
+/** Un limite recien elegido, que falta confirmar. */
+private data class Elegido(val que: Limitado, val limite: Int)
+
 internal val GRIS = Color(0xFF9A9A9A)
 private val FONDO_AVISO = Color(0xFF2A2A40)
-private val OPCIONES = listOf(BLOQUEADO, 5, 10, 15, 30)
-private const val MAX_MINUTOS = 600
+private val OPCIONES = listOf(BLOQUEADO, 5, 10, 15, 30, LIMITE_MAXIMO)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -102,16 +110,13 @@ fun textoMinutos(ms: Long): String =
     if (ms in 1 until MINUTO) stringResource(R.string.menos_de_un_minuto) else stringResource(R.string.minutos, ms / MINUTO)
 
 @Composable
-private fun textoLimite(limite: Int): String = when (limite) {
-    SIN_LIMITE -> stringResource(R.string.sin_limite)
-    BLOQUEADO -> stringResource(R.string.bloquear)
-    else -> stringResource(R.string.minutos, limite.toLong())
-}
+private fun textoLimite(limite: Int): String =
+    if (limite == BLOQUEADO) stringResource(R.string.bloquear) else stringResource(R.string.minutos, limite.toLong())
 
 @Composable
 private fun PantallaPrincipal(abrirAccesibilidad: () -> Unit, abrirInformacion: () -> Unit) {
-    var elegido by remember { mutableStateOf<Int?>(null) }
-    var escribiendo by remember { mutableStateOf(false) }
+    var elegido by remember { mutableStateOf<Elegido?>(null) }
+    var escribiendo by remember { mutableStateOf<Limitado?>(null) }
     var explicando by remember { mutableStateOf(false) }
     Column(
         Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp),
@@ -122,8 +127,13 @@ private fun PantallaPrincipal(abrirAccesibilidad: () -> Unit, abrirInformacion: 
             Text(stringResource(R.string.lema), color = GRIS)
         }
         if (!VigilanteService.activo) PermisoApagado({ explicando = true }, abrirInformacion)
-        Hoy()
-        Limite({ elegido = it }) { escribiendo = true }
+        Limitado.entries.forEach { que ->
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(stringResource(que.nombre), fontSize = 20.sp, fontWeight = FontWeight.Medium)
+                Hoy(que)
+                Limite(que, { elegido = Elegido(que, it) }) { escribiendo = que }
+            }
+        }
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.donde), color = GRIS, fontSize = 14.sp)
             Text(stringResource(R.string.bateria), color = GRIS, fontSize = 14.sp)
@@ -141,7 +151,9 @@ private fun PantallaPrincipal(abrirAccesibilidad: () -> Unit, abrirInformacion: 
             dismissButton = { TextButton({ explicando = false }) { Text(stringResource(R.string.cancelar)) } },
         )
     }
-    if (escribiendo) OtroLimite({ escribiendo = false }) { escribiendo = false; elegido = it }
+    escribiendo?.let { que ->
+        OtroLimite({ escribiendo = null }) { escribiendo = null; elegido = Elegido(que, it) }
+    }
     elegido?.let { Confirmar(it) { elegido = null } }
 }
 
@@ -158,21 +170,18 @@ private fun PermisoApagado(explicar: () -> Unit, abrirInformacion: () -> Unit) =
 }
 
 @Composable
-private fun Hoy() {
-    val limite = Control.regla.vigente(LocalDate.now())
-    val usado = Control.dia.usado
+private fun Hoy(que: Limitado) {
+    val limite = Control.de(que).regla.vigente(LocalDate.now())
+    val usado = Control.de(que).dia.usado
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(R.string.titulo_hoy), color = GRIS)
         Text(
-            when (limite) {
-                SIN_LIMITE -> stringResource(R.string.sin_limite)
-                BLOQUEADO -> stringResource(R.string.bloqueados)
-                else -> stringResource(R.string.usado_de, textoMinutos(usado), textoLimite(limite))
-            },
+            if (limite == BLOQUEADO) stringResource(que.textoBloqueado)
+            else stringResource(R.string.usado_de, textoMinutos(usado), textoLimite(limite)),
             fontSize = 26.sp,
             lineHeight = 32.sp,
         )
-        if (limite != SIN_LIMITE && limite != BLOQUEADO) {
+        if (limite != BLOQUEADO) {
             LinearProgressIndicator({ (usado.toFloat() / (limite * MINUTO)).coerceIn(0f, 1f) }, Modifier.fillMaxWidth())
         }
     }
@@ -180,18 +189,18 @@ private fun Hoy() {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Limite(elegir: (Int) -> Unit, escribir: () -> Unit) {
+private fun Limite(que: Limitado, elegir: (Int) -> Unit, escribir: () -> Unit) {
     val hoy = LocalDate.now()
-    val vigente = Control.regla.vigente(hoy)
+    val regla = Control.de(que).regla
+    val vigente = regla.vigente(hoy)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(R.string.limite_diario), color = GRIS)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OPCIONES.forEach { FilterChip(vigente == it, { elegir(it) }, { Text(textoLimite(it)) }) }
-            val propio = vigente != SIN_LIMITE && vigente !in OPCIONES
+            val propio = vigente !in OPCIONES
             FilterChip(propio, escribir, { Text(if (propio) textoLimite(vigente) else stringResource(R.string.otro)) })
-            FilterChip(vigente == SIN_LIMITE, { elegir(SIN_LIMITE) }, { Text(stringResource(R.string.sin_limite)) })
         }
-        Control.regla.pendiente(hoy)?.let {
+        regla.pendiente(hoy)?.let {
             Text(stringResource(R.string.desde_manana, textoLimite(it)), color = MaterialTheme.colorScheme.primary)
         }
     }
@@ -200,15 +209,15 @@ private fun Limite(elegir: (Int) -> Unit, escribir: () -> Unit) {
 @Composable
 private fun OtroLimite(cancelar: () -> Unit, aceptar: (Int) -> Unit) {
     var texto by remember { mutableStateOf("") }
-    val minutos = texto.toIntOrNull()?.takeIf { it in 1..MAX_MINUTOS }
+    val minutos = texto.toIntOrNull()?.takeIf { it in 1..LIMITE_MAXIMO }
     AlertDialog(
         onDismissRequest = cancelar,
         title = { Text(stringResource(R.string.limite_diario)) },
         text = {
             OutlinedTextField(
                 texto,
-                { nuevo -> texto = nuevo.filter(Char::isDigit).take(3) },
-                label = { Text(stringResource(R.string.minutos_rango, MAX_MINUTOS)) },
+                { nuevo -> texto = nuevo.filter(Char::isDigit).take(2) },
+                label = { Text(stringResource(R.string.minutos_rango, LIMITE_MAXIMO)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             )
@@ -220,25 +229,18 @@ private fun OtroLimite(cancelar: () -> Unit, aceptar: (Int) -> Unit) {
 
 /** Antes de guardar se dice cuando empieza a valer, porque aflojar el limite tarda un dia. */
 @Composable
-private fun Confirmar(nuevo: Int, cerrar: () -> Unit) {
-    val vigente = Control.regla.vigente(LocalDate.now())
+private fun Confirmar(elegido: Elegido, cerrar: () -> Unit) {
+    val (que, nuevo) = elegido
+    val vigente = Control.de(que).regla.vigente(LocalDate.now())
     AlertDialog(
         onDismissRequest = cerrar,
-        title = { Text(textoLimite(nuevo)) },
+        title = { Text("${stringResource(que.nombre)}: ${textoLimite(nuevo)}") },
         text = {
-            Text(
-                stringResource(
-                    when {
-                        nuevo > vigente -> R.string.vale_manana
-                        nuevo == SIN_LIMITE -> R.string.ya_sin_limite
-                        else -> R.string.vale_ya
-                    },
-                ),
-            )
+            Text(stringResource(if (nuevo > vigente) R.string.vale_manana else R.string.vale_ya))
         },
         confirmButton = {
             TextButton({
-                Control.cambiar(nuevo)
+                Control.de(que).cambiar(nuevo)
                 VigilanteService.mirarPronto()
                 cerrar()
             }) { Text(stringResource(R.string.guardar)) }

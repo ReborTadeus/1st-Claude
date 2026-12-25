@@ -16,7 +16,7 @@
             </intent-filter>
         </activity>
 
-        <!-- Aparece encima de YouTube o del navegador al agotarse el tiempo. -->
+        <!-- Aparece encima de YouTube, TikTok o el navegador al agotarse el tiempo. -->
         <activity
             android:name=".LimiteActivity"
             android:excludeFromRecents="true"

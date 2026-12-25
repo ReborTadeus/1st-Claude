@@ -1,20 +1,62 @@
-ALEXEINS: límite diario para los Shorts de YouTube
+ALEXEINS 1.2: límite diario para los Shorts de YouTube y los vídeos de TikTok
 (Android 10 o superior)
 
-INSTALAR
-1. Abre Alexeins-1.0.apk. Si Android pregunta, permite instalar desde esa app (WhatsApp, Archivos...).
-2. Abre Alexeins, toca «Activar» y luego «Abrir ajustes».
-3. Busca «Alexeins» en la lista de apps instaladas o descargadas y actívala.
-4. Si aparece «Ajuste restringido»: abre la información de la app, toca los tres puntos de arriba,
+¿Prefieres que te ayude una inteligencia artificial? Copia todo el texto de «Mensaje-para-la-IA.txt» y
+pégalo en Claude o ChatGPT. Te guiará paso a paso. También hace falta una computadora.
+
+INSTALAR DESDE UNA COMPUTADORA CON WINDOWS
+Si el celular dice «Se bloqueó la app para proteger tu dispositivo», este es el camino. Google bloquea
+las apps que usan Accesibilidad cuando se abren desde WhatsApp, el navegador o los archivos del celular.
+Por eso no sirve copiar el archivo al celular y abrirlo ahí: hay que instalarlo desde la computadora.
+
+En la computadora:
+1. Descarga Alexeins-1.2.apk.
+2. Descarga «SDK Platform-Tools for Windows» de la página oficial de Google y descomprímelo:
+   https://developer.android.com/tools/releases/platform-tools
+3. Pon Alexeins-1.2.apk dentro de la carpeta platform-tools, junto a adb.exe.
+
+En el celular:
+4. Abre Ajustes > Acerca del teléfono y toca 7 veces «Número de compilación» (en Samsung está dentro
+   de «Información de software»; en Xiaomi, Redmi y POCO, toca 7 veces la versión de MIUI o HyperOS).
+5. Busca «Opciones de desarrollador» en Ajustes y activa «Depuración por USB».
+   En Xiaomi, Redmi y POCO, activa también «Instalar vía USB».
+6. Conecta el celular con un cable que sirva para pasar datos, no solo para cargar.
+
+Otra vez en la computadora:
+7. Abre la carpeta platform-tools, haz clic en la barra de dirección de arriba, escribe cmd y pulsa Enter.
+8. Escribe esto y pulsa Enter:
+      adb devices
+   En el celular aparecerá «¿Permitir depuración por USB?»: acéptalo. Si repites la orden, debe salir
+   un código seguido de la palabra device.
+9. Escribe esto y pulsa Enter:
+      adb install -r Alexeins-1.2.apk
+   Cuando diga Success, ya está instalada.
+10. Desconecta el cable y apaga «Depuración por USB»: Alexeins no la necesita para funcionar.
+
+Si es un Samsung y no conecta o no deja instalar, puede ser el «Bloqueador automático» (Ajustes >
+Seguridad y privacidad), que protege contra órdenes por cable. Si decides apagarlo para instalar,
+vuelve a encenderlo al terminar.
+
+ACTIVAR
+1. Abre Alexeins, toca «Activar» y luego «Abrir ajustes».
+2. Busca «Alexeins» en la lista de apps instaladas o descargadas y actívala.
+3. Si aparece «Ajuste restringido»: abre la información de la app, toca los tres puntos de arriba,
    elige «Permitir ajustes restringidos» y vuelve a intentarlo.
-5. Elige tus minutos al día. Puedes bajarlos cuando quieras; subirlos o quitarlos vale desde mañana.
+4. Elige tus minutos al día para los Shorts y para TikTok. Cada uno tiene su límite, de 60 minutos como
+   máximo, y empieza en 60. Puedes bajarlo cuando quieras; subirlo vale desde mañana.
 
 QUÉ DEBES SABER
-- Android avisará de que la app puede leer la pantalla. Lo necesita para saber si hay un Short abierto.
-  No guarda lo que lee, solo tu límite y los minutos usados, y no tiene permiso de internet.
-- Funciona en YouTube, Chrome, Opera, Mi Browser y Samsung Internet (este último, sin probar todavía).
+- Android avisará de que la app puede leer la pantalla. Lo necesita para saber si hay un Short o un vídeo
+  de TikTok abierto. No guarda lo que lee, solo tus límites y los minutos usados, y no tiene permiso de
+  internet.
+- Funciona en YouTube, TikTok, Chrome, Opera, Mi Browser y Samsung Internet. TikTok Lite y Samsung
+  Internet están sin probar todavía.
+- En la app de TikTok cuentan los vídeos, las fotos y los directos. Los mensajes, los perfiles y publicar
+  quedan libres. En un navegador cuenta todo tiktok.com.
+- Los vídeos normales de YouTube nunca se bloquean.
 - En Xiaomi, Redmi y POCO, si se apaga sola, pon el ahorro de batería en «Sin restricciones».
 - Si alguna app del banco se queja, desactiva Alexeins en Accesibilidad mientras la usas.
 
 ACTUALIZAR
-Abre el archivo nuevo encima, sin desinstalar la app: así conservas tu límite.
+Repite los pasos de instalar con el archivo nuevo, sin desinstalar la app: así conservas tus límites.
+Si tenías la 1.0 sin límite o con más de 60 minutos, pasará a 60.

@@ -8,27 +8,49 @@ import androidx.compose.runtime.setValue
 import androidx.core.content.edit
 import java.time.LocalDate
 
-/** El limite y el tiempo de hoy. Se guardan solo en el celular. Todo en el hilo principal. */
+/** Lo que se puede limitar. Cada cosa tiene su limite y sus minutos. */
+enum class Limitado { SHORTS, TIKTOK }
+
+/** Los limites y el tiempo de hoy. Se guardan solo en el celular. Todo en el hilo principal. */
 object Control {
-    var regla by mutableStateOf(Regla(SIN_LIMITE))
+    /** Los Shorts conservan los nombres de la version 1.0, para no perder su limite al actualizar. */
+    private val cuentas = mapOf(Limitado.SHORTS to Cuenta(""), Limitado.TIKTOK to Cuenta("tiktok_"))
+    private var iniciado = false
+
+    fun iniciar(contexto: Context) {
+        if (iniciado) return
+        val ajustes = contexto.applicationContext.getSharedPreferences("alexeins", Context.MODE_PRIVATE)
+        cuentas.values.forEach { it.iniciar(ajustes) }
+        iniciado = true
+    }
+
+    fun de(que: Limitado): Cuenta = cuentas.getValue(que)
+
+    fun actualizarDia() = cuentas.values.forEach { it.actualizarDia() }
+
+    fun guardar() = cuentas.values.forEach { it.guardar() }
+}
+
+/** Limite y tiempo de una sola cosa. [clave] va delante de los nombres con los que se guarda. */
+class Cuenta(private val clave: String) {
+    var regla by mutableStateOf(Regla(LIMITE_MAXIMO))
         private set
     var dia by mutableStateOf(Dia(LocalDate.now()))
         private set
 
     private lateinit var ajustes: SharedPreferences
 
-    fun iniciar(contexto: Context) {
-        if (::ajustes.isInitialized) return
-        ajustes = contexto.applicationContext.getSharedPreferences("alexeins", Context.MODE_PRIVATE)
-        val siguiente = ajustes.getInt("siguiente", -1)
+    fun iniciar(guardados: SharedPreferences) {
+        ajustes = guardados
+        val siguiente = ajustes.getInt("${clave}siguiente", -1)
         regla = Regla(
-            ajustes.getInt("limite", SIN_LIMITE),
+            ajustes.getInt("${clave}limite", LIMITE_MAXIMO),
             siguiente.takeIf { it >= 0 },
-            ajustes.getString("desde", null)?.let(LocalDate::parse),
-        )
+            ajustes.getString("${clave}desde", null)?.let(LocalDate::parse),
+        ).conMaximo()
         dia = Dia(
-            ajustes.getString("fecha", null)?.let(LocalDate::parse) ?: LocalDate.now(),
-            ajustes.getLong("usado", 0),
+            ajustes.getString("${clave}fecha", null)?.let(LocalDate::parse) ?: LocalDate.now(),
+            ajustes.getLong("${clave}usado", 0),
         )
         actualizarDia()
     }
@@ -43,9 +65,9 @@ object Control {
     fun cambiar(limite: Int) {
         regla = regla.cambiar(limite, LocalDate.now())
         ajustes.edit {
-            putInt("limite", regla.actual)
-            putInt("siguiente", regla.siguiente ?: -1)
-            putString("desde", regla.desde?.toString())
+            putInt("${clave}limite", regla.actual)
+            putInt("${clave}siguiente", regla.siguiente ?: -1)
+            putString("${clave}desde", regla.desde?.toString())
         }
     }
 
@@ -59,7 +81,7 @@ object Control {
     }
 
     fun guardar() = ajustes.edit {
-        putString("fecha", dia.fecha.toString())
-        putLong("usado", dia.usado)
+        putString("${clave}fecha", dia.fecha.toString())
+        putLong("${clave}usado", dia.usado)
     }
 }
