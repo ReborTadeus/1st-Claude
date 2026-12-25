@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Alexeins</string>
+    <string name="lema">A daily time limit for YouTube Shorts</string>
+    <string name="shorts" translatable="false">YouTube Shorts</string>
+    <string name="agotado">Your Shorts time is up for today.</string>
+    <string name="bloqueados">Shorts are blocked.</string>
+    <string name="hoy">Today: %1$s</string>
+    <string name="titulo_hoy">Today</string>
+    <string name="usado_de">%1$s of %2$s</string>
+    <string name="dejar">Leave Shorts</string>
+    <string name="minutos">%1$d min</string>
+    <string name="menos_de_un_minuto">Less than 1 min</string>
+    <string name="sin_limite">No limit</string>
+    <string name="bloquear">Block</string>
+    <string name="otro">Other</string>
+    <string name="limite_diario">Daily limit</string>
+    <string name="minutos_rango">Minutes (1 to %1$d)</string>
+    <string name="desde_manana">From tomorrow: %1$s</string>
+    <string name="vale_ya">This starts now. You can lower it at any time, but raising it or turning it off takes effect tomorrow.</string>
+    <string name="vale_manana">This takes effect tomorrow. Today’s limit stays as it is.</string>
+    <string name="ya_sin_limite">Shorts have no limit now.</string>
+    <string name="siguiente">Next</string>
+    <string name="guardar">Save</string>
+    <string name="cancelar">Cancel</string>
+    <string name="apagada">Alexeins is off</string>
+    <string name="pasos">To work, it needs to be turned on in Accessibility: find “Alexeins” in the list of installed or downloaded apps and turn it on.</string>
+    <string name="activar">Turn on</string>
+    <string name="restringido">If you see “Restricted setting”, open the app info, tap ⋮ at the top, choose “Allow restricted settings” and try again.</string>
+    <string name="abrir_informacion">Open app info</string>
+    <string name="abrir_ajustes">Open settings</string>
+    <string name="permiso_titulo">What this permission allows</string>
+    <string name="permiso_texto">Android has no narrower option: this lets Alexeins read everything on your screen.\n\nAlexeins only works in YouTube, Chrome, Opera, Mi Browser and Samsung Internet. It checks whether a Short is open by looking at the address bar and the position of the buttons.\n\nIt only saves your limit and the minutes you used. It has no internet access, so nothing leaves your phone.</string>
+    <string name="servicio_descripcion">Limits YouTube Shorts in the YouTube app, Chrome, Opera, Mi Browser and Samsung Internet. Android lets it read your screen, but it only checks whether a Short is open. It doesn’t save what it reads, and it has no internet access.</string>
+    <string name="donde">Works in the YouTube app, Chrome, Opera, Mi Browser and Samsung Internet. Regular videos are never blocked, and time is only counted while a limit is set.</string>
+    <string name="bateria">If it turns itself off, set the battery saver to “No restrictions” in the app info. This is common on Xiaomi, Redmi and POCO phones.</string>
+    <string name="error_abrir">Couldn’t open that screen</string>
+</resources>

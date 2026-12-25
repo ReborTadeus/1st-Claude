@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Solo recibe avisos de YouTube y de estos navegadores. La lista debe coincidir con Navegadores.kt. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagReportViewIds|flagIncludeNotImportantViews"
+    android:canRetrieveWindowContent="true"
+    android:description="@string/servicio_descripcion"
+    android:notificationTimeout="300"
+    android:packageNames="com.google.android.youtube,com.android.chrome,com.opera.browser,com.mi.globalbrowser,com.sec.android.app.sbrowser"
+    android:settingsActivity="com.alexeins.app.MainActivity" />

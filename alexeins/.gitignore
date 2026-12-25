@@ -1,0 +1,11 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+*.apk
+
+# Privado: la firma de la app y certificados de la laptop. No subir nunca.
+firma/
+*.p12
+*.jks
+*.keystore

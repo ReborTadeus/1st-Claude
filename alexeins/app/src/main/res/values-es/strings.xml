@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lema">Un límite diario para los Shorts de YouTube</string>
+    <string name="agotado">Se acabó tu tiempo de Shorts por hoy.</string>
+    <string name="bloqueados">Los Shorts están bloqueados.</string>
+    <string name="hoy">Hoy: %1$s</string>
+    <string name="titulo_hoy">Hoy</string>
+    <string name="usado_de">%1$s de %2$s</string>
+    <string name="dejar">Salir de Shorts</string>
+    <string name="minutos">%1$d min</string>
+    <string name="menos_de_un_minuto">Menos de 1 min</string>
+    <string name="sin_limite">Sin límite</string>
+    <string name="bloquear">Bloquear</string>
+    <string name="otro">Otro</string>
+    <string name="limite_diario">Límite diario</string>
+    <string name="minutos_rango">Minutos (de 1 a %1$d)</string>
+    <string name="desde_manana">Desde mañana: %1$s</string>
+    <string name="vale_ya">Empieza ahora. Puedes bajarlo cuando quieras, pero subirlo o quitarlo vale desde mañana.</string>
+    <string name="vale_manana">Vale desde mañana. El límite de hoy sigue igual.</string>
+    <string name="ya_sin_limite">Ahora los Shorts no tienen límite.</string>
+    <string name="siguiente">Siguiente</string>
+    <string name="guardar">Guardar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="apagada">Alexeins está apagada</string>
+    <string name="pasos">Para funcionar, hay que activarla en Accesibilidad: busca «Alexeins» en la lista de apps instaladas o descargadas y actívala.</string>
+    <string name="activar">Activar</string>
+    <string name="restringido">Si aparece «Ajuste restringido», abre la información de la app, toca ⋮ arriba, elige «Permitir ajustes restringidos» y vuelve a intentarlo.</string>
+    <string name="abrir_informacion">Abrir información de la app</string>
+    <string name="abrir_ajustes">Abrir ajustes</string>
+    <string name="permiso_titulo">Qué permite este permiso</string>
+    <string name="permiso_texto">Android no ofrece una opción más limitada: permite a Alexeins leer todo lo que hay en tu pantalla.\n\nAlexeins solo funciona en YouTube, Chrome, Opera, Mi Browser y Samsung Internet. Para saber si hay un Short abierto, mira la barra de direcciones y la posición de los botones.\n\nSolo guarda tu límite y los minutos que usaste. No tiene acceso a internet, así que nada sale de tu celular.</string>
+    <string name="servicio_descripcion">Limita los Shorts en la app de YouTube, Chrome, Opera, Mi Browser y Samsung Internet. Android le permite leer tu pantalla, pero solo mira si hay un Short abierto. No guarda lo que lee y no tiene acceso a internet.</string>
+    <string name="donde">Funciona en la app de YouTube, Chrome, Opera, Mi Browser y Samsung Internet. Los vídeos normales nunca se bloquean, y el tiempo solo se cuenta si hay un límite.</string>
+    <string name="bateria">Si se apaga sola, pon el ahorro de batería en «Sin restricciones» en la información de la app. Es común en celulares Xiaomi, Redmi y POCO.</string>
+    <string name="error_abrir">No se pudo abrir esa pantalla</string>
+</resources>

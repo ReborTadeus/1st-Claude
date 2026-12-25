@@ -1,0 +1,20 @@
+ALEXEINS: límite diario para los Shorts de YouTube
+(Android 10 o superior)
+
+INSTALAR
+1. Abre Alexeins-1.0.apk. Si Android pregunta, permite instalar desde esa app (WhatsApp, Archivos...).
+2. Abre Alexeins, toca «Activar» y luego «Abrir ajustes».
+3. Busca «Alexeins» en la lista de apps instaladas o descargadas y actívala.
+4. Si aparece «Ajuste restringido»: abre la información de la app, toca los tres puntos de arriba,
+   elige «Permitir ajustes restringidos» y vuelve a intentarlo.
+5. Elige tus minutos al día. Puedes bajarlos cuando quieras; subirlos o quitarlos vale desde mañana.
+
+QUÉ DEBES SABER
+- Android avisará de que la app puede leer la pantalla. Lo necesita para saber si hay un Short abierto.
+  No guarda lo que lee, solo tu límite y los minutos usados, y no tiene permiso de internet.
+- Funciona en YouTube, Chrome, Opera, Mi Browser y Samsung Internet (este último, sin probar todavía).
+- En Xiaomi, Redmi y POCO, si se apaga sola, pon el ahorro de batería en «Sin restricciones».
+- Si alguna app del banco se queja, desactiva Alexeins en Accesibilidad mientras la usas.
+
+ACTUALIZAR
+Abre el archivo nuevo encima, sin desinstalar la app: así conservas tu límite.
