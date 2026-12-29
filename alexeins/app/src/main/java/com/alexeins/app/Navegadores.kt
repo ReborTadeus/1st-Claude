@@ -1,16 +1,23 @@
 package com.alexeins.app
 
 private const val CHROME = "com.android.chrome"
+const val SAMSUNG = "com.sec.android.app.sbrowser"
+
+/**
+ * Donde pone Samsung Internet la pagina. No ensena lo que hay dentro (comprobado con la version 31 en un Galaxy
+ * con Android 12), asi que ahi no se distingue un Short de un video normal y cuenta todo YouTube.
+ */
+const val HUECO_SAMSUNG = "$SAMSUNG:id/sbrowser_tab_holder"
 
 /**
  * Donde muestra cada navegador la direccion. Una actualizacion puede cambiarlo. Al anadir uno, ponerlo
- * tambien en res/xml/vigilante.xml. Samsung Internet no se ha podido probar en un celular.
+ * tambien en res/xml/vigilante.xml.
  */
 val NAVEGADORES: Map<String, List<String>> = mapOf(
     CHROME to listOf("$CHROME:id/url_bar"),
     "com.opera.browser" to listOf("com.opera.browser:id/url_field"),
     "com.mi.globalbrowser" to listOf("com.mi.globalbrowser:id/url", "com.mi.globalbrowser:id/web_bottom_url"),
-    "com.sec.android.app.sbrowser" to listOf("com.sec.android.app.sbrowser:id/location_bar_edit_text"),
+    SAMSUNG to listOf("$SAMSUNG:id/location_bar_edit_text"),
 )
 
 private val YOUTUBE_WEB = listOf("youtube.com", "youtu.be", "youtube-nocookie.com")

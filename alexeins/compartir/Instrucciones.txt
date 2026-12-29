@@ -1,4 +1,4 @@
-ALEXEINS 1.3: límite diario para los Shorts de YouTube y los vídeos de TikTok
+ALEXEINS 1.6: límite diario para los Shorts de YouTube y los vídeos de TikTok
 (Android 10 o superior)
 
 LO MÁS FÁCIL: QUE LA INSTALE UNA INTELIGENCIA ARTIFICIAL
@@ -58,11 +58,12 @@ QUÉ DEBES SABER
 - Android avisará de que la app puede leer la pantalla. Lo necesita para saber si hay un Short o un vídeo
   de TikTok abierto. No guarda lo que lee, solo tus límites y los minutos usados, y no tiene permiso de
   internet.
-- Funciona en YouTube, TikTok, Chrome, Opera, Mi Browser y Samsung Internet. TikTok Lite y Samsung
-  Internet están sin probar todavía.
+- Funciona en YouTube, TikTok, Chrome, Opera, Mi Browser y Samsung Internet. TikTok Lite está
+  sin probar todavía.
 - En la app de TikTok cuentan los vídeos, las fotos y los directos. Los mensajes, los perfiles y publicar
   quedan libres. En un navegador cuenta todo tiktok.com.
-- Los vídeos normales de YouTube nunca se bloquean.
+- Los vídeos normales de YouTube nunca se bloquean, salvo en el navegador de Samsung: ahí todo YouTube
+  cuenta como Shorts, porque ese navegador no deja distinguirlos. Para verlos, usa la app de YouTube.
 - En Xiaomi, Redmi y POCO, si se apaga sola, pon el ahorro de batería en «Sin restricciones».
 - Si alguna app del banco se queja, desactiva Alexeins en Accesibilidad mientras la usas.
 

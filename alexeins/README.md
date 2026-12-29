@@ -1,8 +1,11 @@
 # Alexeins
 
 App de Android que pone un límite diario a los Shorts de YouTube y a los vídeos de TikTok, en sus apps y en
-Chrome, Opera, Mi Browser y Samsung Internet (este último y TikTok Lite, sin probar todavía). Los vídeos
-normales de YouTube no se bloquean; en la app de TikTok, tampoco los mensajes, los perfiles ni publicar.
+Chrome, Opera, Mi Browser y Samsung Internet (TikTok Lite, sin probar todavía). Los vídeos normales de
+YouTube no se bloquean; en la app de TikTok, tampoco los mensajes, los perfiles ni publicar.
+
+Samsung Internet no enseña la página a los servicios de Accesibilidad, así que ahí todo YouTube cuenta como
+Shorts, también los vídeos normales.
 
 - Shorts y TikTok tienen cada uno su límite, de 60 minutos como máximo. No se puede quitar.
 - Bajar el límite vale al momento; subirlo, desde el día siguiente.

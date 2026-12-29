@@ -120,13 +120,21 @@ class VigilanteService : AccessibilityService() {
         }
         // Algunos navegadores esconden la barra o no muestran la direccion completa.
         val que = sitio?.takeIf { it.paquete == paquete }?.que ?: return null
+        val ensenaPagina by lazy { TikTokEnPantalla.paginaVisible(raiz) }
+        val enElSitio by lazy { direccion != null || ensenaPagina || enHuecoDeSamsung(paquete, raiz) }
         val abierto = when (que) {
-            Limitado.SHORTS -> ShortsEnPantalla.abiertosEnPagina(raiz, resources.displayMetrics.density)
+            Limitado.SHORTS ->
+                if (paquete == SAMSUNG && !ensenaPagina) enElSitio
+                else ShortsEnPantalla.abiertosEnPagina(raiz, resources.displayMetrics.density)
             // De TikTok cuenta toda la web: algunos navegadores solo dicen "tiktok.com".
-            Limitado.TIKTOK -> direccion != null || TikTokEnPantalla.paginaVisible(raiz)
+            Limitado.TIKTOK -> enElSitio
         }
         return que.takeIf { abierto }
     }
+
+    /** Si Samsung Internet muestra una pagina con la barra de direcciones escondida. */
+    private fun enHuecoDeSamsung(paquete: String, raiz: AccessibilityNodeInfo): Boolean =
+        paquete == SAMSUNG && raiz.findAccessibilityNodeInfosByViewId(HUECO_SAMSUNG).orEmpty().any { it.isVisibleToUser }
 
     private fun bloquear(visto: Visto) {
         LimiteActivity.que = visto.que

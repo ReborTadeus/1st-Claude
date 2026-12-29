@@ -19,8 +19,8 @@ android {
         applicationId = "com.alexeins.app"
         minSdk = 29
         targetSdk = 35
-        versionCode = 4
-        versionName = "1.3"
+        versionCode = 7
+        versionName = "1.6"
     }
     signingConfigs {
         create("propia") {
